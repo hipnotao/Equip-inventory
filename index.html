@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equip — demo systemu rezerwacji sal i sprzętu</title>
+  <meta name="description" content="Equip: demo systemu rezerwacji sal i sprzętu dla szkoły muzycznej. Mapa 3D, Studio C, kalendarz i magazyn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body data-view="map">
+  <canvas id="gl" aria-label="Interaktywna mapa 3D"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-go="map"><span class="mark"></span>equip<small>demo · rezerwacje sal</small></a>
+    <nav>
+      <button class="nav-btn" data-go="map">Mapa</button>
+      <button class="nav-btn" data-go="studio">Studio C</button>
+      <button class="nav-btn" data-go="comic">Jak to działa</button>
+      <button class="nav-btn admin" data-go="admin">Admin</button>
+    </nav>
+  </header>
+
+  <!-- MAPA -->
+  <section id="map-hud" class="hud">
+    <div class="intro card">
+      <p class="eyebrow">Symulacja budynku · Wrocław</p>
+      <h1>Wybierz salę</h1>
+      <p>Przeciągnij, aby obrócić budynek. Kliknij <b>Studio C</b>, żeby wejść do środka.</p>
+      <ul class="legend">
+        <li><i class="sw free"></i>wolna</li>
+        <li><i class="sw busy"></i>zajęta</li>
+        <li><i class="sw off"></i>sala wykładowa</li>
+        <li><i class="sw path"></i>droga od wejścia</li>
+      </ul>
+    </div>
+    <div id="room-tip" class="tip"></div>
+  </section>
+
+  <!-- STUDIO C -->
+  <section id="studio-ui" class="hud">
+    <div class="idbar card">
+      <button class="btn ghost tiny back" data-go="map">← Mapa</button>
+      <div class="room-tag"><i class="sw free"></i><b>Studio C</b><small>sound design · film · gry</small></div>
+      <label class="field"><span>Imię</span><input id="f-name" autocomplete="given-name" placeholder="np. Ola"></label>
+      <label class="field"><span>E-mail</span><input id="f-email" type="email" autocomplete="email" placeholder="ola@przyklad.pl"></label>
+    </div>
+
+    <aside class="panel p-left card" aria-label="Kalendarz">
+      <div class="clock"><div id="clock-time">--:--</div><div id="clock-date"></div></div>
+      <div class="cal">
+        <div class="cal-head"><button id="cal-prev" aria-label="Poprzedni miesiąc">‹</button><strong id="cal-title"></strong><button id="cal-next" aria-label="Następny miesiąc">›</button></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <h3 class="sec">Godziny <small id="slot-date"></small></h3>
+      <div class="slots" id="slots"></div>
+      <h3 class="sec">Moje rezerwacje</h3>
+      <div id="mine" class="mine"></div>
+    </aside>
+
+    <aside class="panel p-right card" aria-label="Sprzęt z magazynu">
+      <h3 class="sec">EQ <small>sprzęt z magazynu</small></h3>
+      <p class="hint">Dobierz sprzęt do sesji. Liczby pokazują, ile sztuk jest wolnych w wybranych godzinach.</p>
+      <div id="eq" class="eq"></div>
+    </aside>
+
+    <div class="submit card">
+      <div id="summary" class="summary"></div>
+      <button id="cancel-resched" class="btn ghost" hidden>Anuluj</button>
+      <button id="send" class="btn primary">Wyślij rezerwację</button>
+    </div>
+
+    <div class="drawer-toggles"><button class="btn tiny" data-drawer="left">Kalendarz</button><button class="btn tiny" data-drawer="right">Sprzęt</button></div>
+    <p class="studio-hint">Kliknij sprzęt, aby zobaczyć model · przeciągnij, aby się rozejrzeć</p>
+    <div id="note" class="note" hidden></div>
+    <div id="item-tip" class="tip"></div>
+  </section>
+
+  <div id="warp" class="warp" aria-hidden="true"><div class="warp-lines"></div><div class="warp-text"><span>wchodzisz do</span><strong>Studio C</strong></div></div>
+  <section id="comic" class="comic" aria-label="Reklama"></section>
+  <div id="admin" class="modal"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
